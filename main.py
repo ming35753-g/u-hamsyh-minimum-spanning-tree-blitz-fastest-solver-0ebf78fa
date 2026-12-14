@@ -25,6 +25,10 @@ def solve(data):
         return 0
     if m < n - 1:
         return -1
+    if b"\r" in data:
+        # Tolerate CRLF line endings: a stray \r would otherwise sit
+        # between two commas and break the JSON scan below.
+        data = data.replace(b"\r", b"")
     if data[-1:] != b"\n":
         data += b"\n"
     # The input is plain decimal integers separated by single spaces and
